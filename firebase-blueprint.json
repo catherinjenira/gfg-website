@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "A member of the GfG RIT club.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "role": { "type": "string", "enum": ["student", "core_team", "admin"] },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "problemsSolved": { "type": "integer" },
+            "streak": { "type": "integer" },
+            "xp": { "type": "integer" },
+            "rank": { "type": "integer" }
+          }
+        },
+        "badges": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "displayName", "email", "joinedAt", "role"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "A club event like a workshop or hackathon.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "posterUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["workshop", "hackathon", "contest", "webinar"] },
+        "registrationOpen": { "type": "boolean" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["title", "date", "type"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A student project showcase.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "techStack": { "type": "array", "items": { "type": "string" } },
+        "githubUrl": { "type": "string" },
+        "demoUrl": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "authorUid"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "A tech article or blog post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "authorUid"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "A discussion forum post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "authorUid"]
+    }
+  },
+  "firestore": {
+    "/members/{uid}": { "schema": "Member", "description": "Club members." },
+    "/events/{eventId}": { "schema": "Event", "description": "Club events." },
+    "/events/{eventId}/registrations/{uid}": { "schema": "object", "description": "Event registrations." },
+    "/projects/{projectId}": { "schema": "Project", "description": "Student projects." },
+    "/blogs/{blogId}": { "schema": "BlogPost", "description": "Tech articles." },
+    "/forum/{postId}": { "schema": "ForumPost", "description": "Forum discussions." }
+  }
+}

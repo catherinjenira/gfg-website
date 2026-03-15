@@ -1,0 +1,5 @@
+{
+  "name": "CodeVerse - GfG RIT Growth Hub",
+  "description": "A smart developer ecosystem for GfG RIT students featuring progress tracking, AI mentorship, and a gamified community leaderboard.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
